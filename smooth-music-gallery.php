@@ -9,14 +9,14 @@
  * License:             GPL v2 or later
  * Text Domain:         smooth-music-gallery
  *
- * Version:             1.1.0
+ * Version:             1.1.1
  */
 
 namespace SmoothCDN\MusicGallery;
 
 defined( 'ABSPATH' ) || exit;
 
-const MUSIC_GALLERY_VERSION = '1.1.0';
+const MUSIC_GALLERY_VERSION = '1.1.1';
 
 function smooth_music_gallery_register_editor_styles() {
     $base_url = smooth_music_gallery_get_base_url();
@@ -358,7 +358,7 @@ function smooth_music_gallery_field_serve_via_cdn() {
     <label>
         <input type="checkbox" name="smooth_music_gallery_options[serve_via_cdn]"
                value="1" <?php checked( $opts['serve_via_cdn'] ); ?> />
-        <?php esc_html_e( 'Enable Smooth Bundle delivery for frontend gallery scripts and styles.', 'smooth-music-gallery' ); ?>
+        <?php esc_html_e( 'Enable Smooth Bundle CDN delivery for frontend gallery scripts and styles.', 'smooth-music-gallery' ); ?>
     </label>
     <?php
 }
@@ -386,13 +386,15 @@ function smooth_music_gallery_render_shortcode_builder_page() {
 function smooth_music_gallery_render_settings_page() {
     ?>
     <div class="wrap">
-        <form method="post" action="options.php">
-            <?php
-            settings_fields( 'smooth_music_gallery_settings' );
-            do_settings_sections( 'smooth_music_gallery' );
-            submit_button();
-            ?>
-        </form>
+        <div class="card" style="max-width: unset">
+            <form method="post" action="options.php">
+                <?php
+                settings_fields( 'smooth_music_gallery_settings' );
+                do_settings_sections( 'smooth_music_gallery' );
+                submit_button();
+                ?>
+            </form>
+        </div>
     </div>
     <?php
 }
